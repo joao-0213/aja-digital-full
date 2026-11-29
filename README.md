@@ -1,74 +1,55 @@
 # AJA Digital Full
 
-Ambiente local com dois submódulos Git em `frontend/` e `backend/`. O Compose usa o frontend estático, o gateway existente, Core, Questions, Email, PostgreSQL, RabbitMQ e Mailpit. A primeira subida carrega dados fictícios de demonstração.
+O AJA Digital reúne materiais de aula, atividades, avisos e fóruns em um só lugar. O ambiente de demonstração já vem com turmas, conteúdos e entregas fictícias para explorar como estudante, professora ou administradora.
 
-Clone o repositório com os submódulos:
+## Como executar
 
-~~~
+Com o Git instalado e o Docker Desktop aberto, rode no terminal:
+
+~~~sh
 git clone --recurse-submodules https://github.com/joao-0213/aja-digital-full.git
 cd aja-digital-full
-~~~
-
-Com Docker Desktop em execução, abra um terminal nesta pasta e rode:
-
-~~~
 docker compose up --build --wait
 ~~~
 
-| Serviço | Endereço |
-| --- | --- |
-| Frontend | [http://127.0.0.1:3000](http://127.0.0.1:3000) |
-| API | [http://127.0.0.1:3002/api/v1/health](http://127.0.0.1:3002/api/v1/health) |
-| Mailpit (modo de teste) | [http://127.0.0.1:8025](http://127.0.0.1:8025) |
+Na primeira execução, o Docker prepara o ambiente e carrega os dados de demonstração. Quando o comando terminar, abra a [página de login](http://127.0.0.1:3000/login). Use o endereço com `127.0.0.1` para que o navegador mantenha a sessão.
 
-Acesse o frontend como administrador com admin@aja.local.test e a senha de demonstração AjaDemo-2026!. As outras contas estão no [guia do backend](backend/docs/backend/local-development.md).
+## Contas de demonstração
 
-Use 127.0.0.1 para abrir o frontend. O navegador usa esse mesmo host na API para enviar o cookie de sessão. Os valores de backend/env.integrated.example são exclusivos do ambiente local.
+Escolha uma conta, preencha **E-mail** e **Senha** e clique em **Entrar**. As contas abaixo já estão prontas para uso no ambiente local.
 
-## Atualizar os projetos
+| Perfil | Nome | E-mail | Senha local |
+| --- | --- | --- | --- |
+| Estudante | Alex Aluno | `aluno@aja.local.test` | `AjaDemo-2026!` |
+| Estudante | Beatriz Aluna | `bia@aja.local.test` | `AjaDemo-2026!` |
+| Estudante | Caio Curioso | `caio@aja.local.test` | `AjaDemo-2026!` |
+| Professora | Daniela Professora | `professora@aja.local.test` | `AjaDemo-2026!` |
+| Administradora | Ana Administração | `admin@aja.local.test` | `AjaDemo-2026!` |
 
-Na raiz do Full, atualize o repositório, sincronize os submódulos com os commits registrados e reconstrua as imagens:
+Para trocar de perfil, clique no seu nome ou avatar, escolha **Sair da conta** e entre com a próxima conta.
 
+## Como testar os e-mails
+
+Na instalação padrão, os e-mails ficam na [caixa de teste do Mailpit](http://127.0.0.1:8025). Para ver o fluxo de confirmação, crie uma conta com um endereço fictício em [Cadastro](http://127.0.0.1:3000/cadastro), abra a mensagem no Mailpit e siga o link recebido. Você também pode testar **Esqueci minha senha** na tela de login com essa conta.
+
+### Enviar e-mails reais com o Resend
+
+Para entregar mensagens em uma caixa de e-mail real, verifique um domínio no painel do Resend e crie uma chave de API com permissão **Sending access**. [Verificar um domínio](https://resend.com/docs/dashboard/domains/introduction) · [Criar uma chave de API](https://resend.com/docs/dashboard/api-keys/introduction)
+
+Se ainda não tiver um `.env`, copie o [`.env.example`](.env.example) para um arquivo chamado `.env`, ao lado do `compose.yaml`. Se o `.env` já existir, acrescente ou atualize as variáveis do modelo nele. O Docker Compose carrega esse arquivo automaticamente quando executado na raiz do projeto.
+
+Substitua `EMAIL_PROVIDER_TOKEN` pela chave criada no Resend e `EMAIL_PROVIDER_FROM` por um endereço no domínio que você verificou. Guarde a chave no `.env`, que é ignorado pelo Git. `EMAIL_ACTION_BASE_URL` define o endereço usado nos links de confirmação e recuperação. Com `127.0.0.1`, abra esses links no mesmo computador em que o AJA Digital está rodando.
+
+Se o ambiente já estiver rodando, aplique a configuração ao serviço de e-mail com `docker compose up --no-deps --wait email`. Depois, teste o cadastro com um endereço real ao qual você tenha acesso e confira a mensagem na sua caixa de entrada.
+
+Para usar o Mailpit em um ambiente já iniciado, rode o comando abaixo. Ele usa a configuração de exemplo para o serviço de e-mail.
+
+~~~sh
+docker compose --env-file backend/env.integrated.example up --no-deps --wait email
 ~~~
-git pull --ff-only
-git submodule update --init --recursive
-docker compose up --build --wait
-~~~
 
-## E-mail
-
-O arquivo local .env ativa o Resend com o remetente do AJA. Mantenha esse arquivo fora de cópias compartilhadas. Os links de confirmação e recuperação apontam para o frontend desta máquina.
-
-Para capturar e-mails no Mailpit durante um teste, altere o modo do worker com:
-
-~~~
-docker compose --env-file backend/env.integrated.example up --wait email
-~~~
-
-Restaure o Resend com:
-
-~~~
-docker compose up --wait email
-~~~
-
-## Produção em ajadigital.com.br
-
-Um push na `main` deste repositório publica na VPS os commits de frontend e backend registrados nos submódulos. Depois de um push em um submódulo, publique também a atualização da referência no Full.
-
-Na VPS Linux, use Docker Engine com o plugin Compose 2.24.4 ou superior. Clone este repositório em `/opt/aja-digital`, com acesso de escrita e ao Docker para o usuário `aja-deploy`. Instale `deploy/deploy.sh` em `/usr/local/bin/aja-deploy`, com permissões de execução e dono `root`. No `authorized_keys` de `aja-deploy`, adicione a chave pública dedicada com o prefixo `restrict,command="/usr/local/bin/aja-deploy"`.
-
-Crie `/opt/aja-digital/.env` com permissão `0600` para o usuário de deploy. Use os nomes de variáveis de `backend/env.integrated.example`, com senhas e tokens gerados para produção. Para `CORE_OUTBOX_ENCRYPTION_KEY`, use `openssl rand -base64 32`. Preserve essa chave e as senhas entre deploys. Configure `EMAIL_PROVIDER_TOKEN` com a chave do Resend e `EMAIL_PROVIDER_FROM` com o remetente verificado.
-
-No GitHub, configure os secrets `VPS_SSH_KEY` com a chave privada de deploy e `VPS_KNOWN_HOSTS` com a entrada SSH verificada da VPS. Defina a variável `VPS_HOST` com o endereço da VPS e, se necessário, `VPS_PORT` com a porta SSH. A variável `VPS_HOST` habilita a etapa de publicação.
-
-Aponte o registro DNS `A` de `ajadigital.com.br` para o IPv4 da VPS e libere as portas TCP 80 e 443. O Caddy emite e renova o certificado. O workflow verifica o frontend e `/api/v1/health` por HTTPS após a publicação. PostgreSQL, RabbitMQ e os certificados usam volumes persistentes. [Documentação de HTTPS automático do Caddy](https://caddyserver.com/docs/automatic-https)
-
-O `demo-seed` carrega os dados e as contas de demonstração uma vez por banco. Configure três senhas de demonstração distintas e guarde apenas os hashes Argon2id em `DEMO_ADMIN_PASSWORD_HASH`, `DEMO_TEACHER_PASSWORD_HASH` e `DEMO_STUDENT_PASSWORD_HASH` no `.env`. Coloque cada hash entre aspas simples para preservar os caracteres `$`.
+Para voltar ao Resend, rode `docker compose up --no-deps --wait email` novamente.
 
 ## Parar o ambiente
 
-Para parar os contêineres preservando o banco:
-
-~~~
-docker compose down
-~~~
+Para parar o ambiente e guardar os dados para a próxima sessão, rode `docker compose down`.
