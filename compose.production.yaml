@@ -54,7 +54,7 @@ services:
       DEMO_TEACHER_PASSWORD_HASH: ${DEMO_TEACHER_PASSWORD_HASH:?Configure a senha de demonstração de professor}
       DEMO_STUDENT_PASSWORD_HASH: ${DEMO_STUDENT_PASSWORD_HASH:?Configure a senha de demonstração de aluno}
     volumes: !override
-      - ./backend/infra/postgres/demo:/opt/aja/demo-source:ro
+      - ./backend/infra/postgres/demo:/opt/aja/demo:ro
       - ./deploy/seed-production.sh:/opt/aja/seed-production.sh:ro
     entrypoint: ["sh", "/opt/aja/seed-production.sh"]
 

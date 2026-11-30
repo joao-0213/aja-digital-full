@@ -28,6 +28,29 @@ Escolha uma conta, preencha **E-mail** e **Senha** e clique em **Entrar**. As co
 
 Para trocar de perfil, clique no seu nome ou avatar, escolha **Sair da conta** e entre com a próxima conta.
 
+## Roteiro do cursinho
+
+Pinha e Pinhão têm 12 disciplinas, de Matemática a Redação. Sapé está em formação e Grimpa guarda o histórico de uma turma encerrada.
+
+| Conta local | O que testar |
+| --- | --- |
+| **`aluno@aja.local.test`** | Conta principal da demonstração. Comece pelo painel da Pinha e siga o roteiro abaixo. |
+| `lia@aja.local.test` | Na Pinhão, continue o simulado de cinemática, entregue a reescrita em atraso e abra o fórum de Matemática para ver a figura e a resposta aceita. |
+| `tomas@aja.local.test` | Compare o recibo da redação entregue em atraso com o portfólio de escalas que aguarda a publicação da nota. |
+| `professora@aja.local.test` | Confira o PDF de Tomás e publique a devolutiva em rascunho. Em Matemática, monte outro quiz com questões do acervo. |
+| `helena@aja.local.test` | Abra o plantão no calendário, corrija a reescrita e consulte a disciplina em preparação na Sapé. |
+| `admin@aja.local.test` | Consulte a matrícula pendente de Dora, o histórico encerrado de Iara, a lista de espera cancelada e a professora Clara, ainda sem disciplina. |
+
+Entre primeiro como `aluno@aja.local.test` com a senha local `AjaDemo-2026!`.
+
+1. Abra **Matemática** no painel. Retome a leitura sobre gráficos, abra o PDF de proporções e veja o progresso em outras disciplinas.
+2. Em **Atividades**, retome o **Simulado Enem: gráficos e proporções** e consulte o resultado **6,67 de 10** do diagnóstico. No **Banco de questões**, pratique a questão ilustrada do congestionamento.
+3. Em **Redação**, abra o rascunho da semana para anexar um arquivo. Consulte a entrega diagnóstica em TXT com nota **880 de 1.000**. Em **Física**, veja o recibo do relatório em CSV entregue em atraso e que aguarda correção.
+4. No **Fórum**, abra o gráfico JPG de cinemática com resposta aceita, o esquema WebP de Redação e a dúvida que leva direto a uma questão do Enem.
+5. Em **Frequência**, confira presenças e faltas em quatro disciplinas. No **Calendário**, veja o plantão com horário, o simulado de dia inteiro e os prazos das atividades.
+
+As contas desta tabela usam a mesma senha local das demais contas de demonstração. Em um volume existente, rode `docker compose run --rm --no-deps demo-seed` com os serviços ativos. A carga preserva as contas, senhas e tentativas anteriores e retira os três exemplos antigos do catálogo ativo.
+
 ## Como testar os e-mails
 
 Na instalação padrão, os e-mails ficam na [caixa de teste do Mailpit](http://127.0.0.1:8025). Para ver o fluxo de confirmação, crie uma conta com um endereço fictício em [Cadastro](http://127.0.0.1:3000/cadastro), abra a mensagem no Mailpit e siga o link recebido. Você também pode testar **Esqueci minha senha** na tela de login com essa conta.

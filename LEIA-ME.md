@@ -24,6 +24,23 @@ Escolha uma conta, preencha **E-mail** e **Senha** e clique em **Entrar**. As co
 
 Para trocar de perfil, clique no seu nome ou avatar, escolha **Sair da conta** e entre com a próxima conta.
 
+## Roteiro do cursinho
+
+Pinha e Pinhão têm 12 disciplinas, de Matemática a Redação. Sapé está em formação e Grimpa guarda o histórico de uma turma encerrada.
+
+| Conta local | O que testar |
+| --- | --- |
+| **`aluno@aja.local.test`** | Conta principal da demonstração. Mostra o painel da Pinha com progresso, simulado em andamento, resultado, redação corrigida, arquivos no fórum e histórico de frequência. |
+| `lia@aja.local.test` | Na Pinhão, continue o simulado de cinemática, entregue a reescrita em atraso e abra o fórum de Matemática para ver a figura e a resposta aceita. |
+| `tomas@aja.local.test` | Compare o recibo da redação entregue em atraso com o portfólio de escalas que aguarda a publicação da nota. |
+| `professora@aja.local.test` | Confira o PDF de Tomás e publique a devolutiva em rascunho. Em Matemática, monte outro quiz com questões do acervo. |
+| `helena@aja.local.test` | Abra o plantão no calendário, corrija a reescrita e consulte a disciplina em preparação na Sapé. |
+| `admin@aja.local.test` | Consulte a matrícula pendente de Dora, o histórico encerrado de Iara, a lista de espera cancelada e a professora Clara, ainda sem disciplina. |
+
+Comece pela conta `aluno@aja.local.test` com a senha local `AjaDemo-2026!`. Em Matemática, retome o simulado do Enem e abra o PDF de proporções. Em Redação, confira a nota 880 e o rascunho para anexar um arquivo. No fórum, abra os exemplos JPG e WebP. Na frequência, compare presenças e faltas. O calendário reúne o plantão, o simulado presencial e os prazos de entrega.
+
+As contas desta tabela usam a mesma senha local das demais contas de demonstração. Em um volume existente, rode `docker compose run --rm --no-deps demo-seed` com os serviços ativos. A carga acrescenta os novos cenários uma vez e preserva as contas e senhas cadastradas.
+
 ## Como testar os e-mails
 
 Na instalação padrão, os e-mails ficam na [caixa de teste do Mailpit](http://127.0.0.1:8025). Para ver o fluxo de confirmação, crie uma conta com um endereço fictício em [Cadastro](http://127.0.0.1:3000/cadastro), abra a mensagem no Mailpit e siga o link recebido. Você também pode testar **Esqueci minha senha** na tela de login com essa conta.
